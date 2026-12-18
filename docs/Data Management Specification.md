@@ -1,4 +1,4 @@
-# Data Management Specification v1.0
+# Data Management Specification v1.01
 
 Revision History
 <table>
@@ -85,6 +85,12 @@ Revision History
 <td>2022-12-19</th>
 <td>Production Release - Peer-reviewed by Software Quality Journal according to Issue <a href="https://github.com/RI-SE/smirk/issues/27">#27</a>.</th>
 <td>1.0</th>
+</tr>
+<tr>
+<td>Markus Borg</td>
+<td>2026-12-18</td>
+<td>Corrected identifiers and references reported by Niklas Bauer (TU Munich) using TRACE according to Issue <a href="https://github.com/RI-SE/smirk/issues/30">#30</a>.</td>
+<td>1.01</td>
 </tr>
 </table>
 
@@ -337,7 +343,7 @@ The [data validation report](https://github.com/RI-SE/smirk/blob/main/docs/proto
 
 Finally, we argue that the script-based generation of data in ESI Pro-SiVIC leads to data compliant with the data requirements. Our argumentation follows the four desiderata introduced in [Section 2](https://github.com/RI-SE/smirk/blob/main/docs/Data%20Management%20Specification.md#2-data-requirements-l-).
 - Relevant: DAT-REL-REQ1 to DAT-REL-REQ7 are implicitly met by the data generation scripts. Everything present in the data set has been explicitly added by the SMIRK developers in the scripts. Only relevant data samples captured using a forward-facing camera in a valid sensor position have been added to the scripts. No outlier objects exist in the data sets.
-- Complete: DAT-COM-REQ is satisfied as the ODD is restricted to excellent driving conditions. The data set complies with DAT-COM-REQ2 since we explicitly cover six pedestrian types available in the ESI Pro-SiVIC object catalog. DAT-COM-REQ3 is satisfied through scripts that explicitly generate data that covers longitudinal distances between 10 meters and 100 meters. DAT-COM-REQ4 is met since the scripts ensure data collection from the point in time that pedestrians enter the camera's field of vision (a hand becomes available) until the pedestrian leaves (only a foot remains). DAT-COM-REQ5 is implicitly satisfied as the ideal camera in ESI Pro-SiVIC does not fail, i.e., there will be no dirt on the lens or cracks in the optics.
+- Complete: DAT-COM-REQ1 is satisfied as the ODD is restricted to excellent driving conditions. The data set complies with DAT-COM-REQ2 since we explicitly cover six pedestrian types available in the ESI Pro-SiVIC object catalog. DAT-COM-REQ3 is addressed through scripts that generate pedestrians moving at 1 to 4 m/s, and the data validation report shows a variety of bounding box aspect ratios that indicate walking and running. Note that the data set contains no stationary pedestrians; these are instead covered by the operational scenarios for SYS-ML-REQ1 in the [System Test Specification](https://github.com/RI-SE/smirk/blob/main/docs/System%20Test%20Specification.md#41-operational-scenarios-ee) (e.g., TC-3). DAT-COM-REQ4 is addressed as the bounding box centers cover the camera's field of view, as shown in the data validation report. DAT-COM-REQ5 is satisfied through scripts that explicitly generate data that covers longitudinal distances between 10 meters and 100 meters. DAT-COM-REQ6 is met since the scripts ensure data collection from the point in time that pedestrians enter the camera's field of vision (a hand becomes available) until the pedestrian leaves (only a foot remains). DAT-COM-REQ7 is implicitly satisfied as the ideal camera in ESI Pro-SiVIC does not fail, i.e., there will be no dirt on the lens or cracks in the optics.
 - Balanced: DAT-BAL-REQ1 and DAT-BAL-REQ2 are validated automatically using Great Expectations. Note that we designed the SMIRK data generation process to result in a data set corresponding to deadly accidents in Sweden, but, motivated by AI fairness, we increased the fraction of female pedestrians to mitigate a potential gender bias.
 - Accurate: DAT-ACC-REQ1 and DAT-ACC-REQ3 are implicitly met as ESI Pro-SiVIC generates the ground truth on pixel-level. DAT-ACC-REQ2 is also implicitly satisfied as we extract bounding boxes using a script that identifies the smallest possible rectangle around the pedestrian.
 
