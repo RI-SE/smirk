@@ -1,4 +1,4 @@
-# Data Management Specification v1.01
+# Data Management Specification v1.02
 
 Revision History
 <table>
@@ -91,6 +91,12 @@ Revision History
 <td>2026-12-18</td>
 <td>Corrected identifiers and references reported by Niklas Bauer (TU Munich) using TRACE according to Issue <a href="https://github.com/RI-SE/smirk/issues/30">#30</a>.</td>
 <td>1.01</td>
+</tr>
+<tr>
+<td>Markus Borg</td>
+<td>2026-12-19</td>
+<td>Updated according to Issue <a href="https://github.com/RI-SE/smirk/issues/31">#31</a>.</td>
+<td>1.02</td>
 </tr>
 </table>
 
@@ -308,7 +314,7 @@ The generated SMIRK data will be used in sequestered data sets as follows:
 
 - Development data: [P2], [P3], [P6], and [N5]
 - Internal test data: [P1], [P4], [N1], and [N3] 
-- Verification data: [P5], [P6], [N2], and [N4]
+- Verification data: [P5], [P7], [P8], [N2], and [N4]
 
 Note that we deliberately avoid mixing pedestrian models from the ESI Pro-SiVIC object catalog in the data sets due to the limited diversity in the images within the ODD for the SMIRK MVP.
 
@@ -324,7 +330,7 @@ The top claim is that the data used during the development and verification of t
 Claim G3.3 states that the generated data satisfies the data requirements in context of the decisions made during data collection. The details of the data collection, along with rationales, are recorded in the Data Collection Log [Q]. The argumentation strategy (S2.2) uses refinement mapping to the assurance-related desiderata of the data requirements. The refinement of the desiderata into concrete data requirements for the object detection component of SMIRK, given the ODD, is justified by an analysis of the expected traffic agents and objects that can appear in ESI Pro-SiVIC. For each subclaim corresponding to a desideratum, i.e., relevance (G3.4), completeness (G3.5), accuracy (G3.6), and balance (G3.7), there is evidence in a matching section in the ML Data Validation Report [S].
 
 # 6 ML Data Validation Results [S] <a name="data_validation_results"></a>
-The SMIRK ML data validation consists of two activities, a [Fagan inspection](https://en.wikipedia.org/wiki/Fagan_inspection) of the data requirements and an analysis of the data sets. Moreover, as the SMIRK data is generated in ESI Pro-SiVIC, we argue that the corresponding [scripts](https://github.com/RI-SE/smirk/tree/main/pedestrian-generator) result in data that implicitly complies with most of the data requirements.
+The SMIRK ML data validation consists of two activities, a [Fagan inspection](https://en.wikipedia.org/wiki/Fagan_inspection) of the data requirements and an analysis of the data sets. Moreover, as the SMIRK data is generated in ESI Pro-SiVIC, we argue that the corresponding [scripts](https://github.com/RI-SE/smirk/tree/main/src/smirk/data_generation) result in data that implicitly complies with most of the data requirements.
 
 First, the SMILE3 project conducted a Fagan inspection, i.e., a formal inspection, consisting of the steps 1) Planning, 2) Overview, 3) Preparation, 4) Inspection meeting, 5) Rework, and 6) Follow-up. The Fagan inspection targeted the entire DMS.
 
@@ -343,7 +349,7 @@ The [data validation report](https://github.com/RI-SE/smirk/blob/main/docs/proto
 
 Finally, we argue that the script-based generation of data in ESI Pro-SiVIC leads to data compliant with the data requirements. Our argumentation follows the four desiderata introduced in [Section 2](https://github.com/RI-SE/smirk/blob/main/docs/Data%20Management%20Specification.md#2-data-requirements-l-).
 - Relevant: DAT-REL-REQ1 to DAT-REL-REQ7 are implicitly met by the data generation scripts. Everything present in the data set has been explicitly added by the SMIRK developers in the scripts. Only relevant data samples captured using a forward-facing camera in a valid sensor position have been added to the scripts. No outlier objects exist in the data sets.
-- Complete: DAT-COM-REQ1 is satisfied as the ODD is restricted to excellent driving conditions. The data set complies with DAT-COM-REQ2 since we explicitly cover six pedestrian types available in the ESI Pro-SiVIC object catalog. DAT-COM-REQ3 is addressed through scripts that generate pedestrians moving at 1 to 4 m/s, and the data validation report shows a variety of bounding box aspect ratios that indicate walking and running. Note that the data set contains no stationary pedestrians; these are instead covered by the operational scenarios for SYS-ML-REQ1 in the [System Test Specification](https://github.com/RI-SE/smirk/blob/main/docs/System%20Test%20Specification.md#41-operational-scenarios-ee) (e.g., TC-3). DAT-COM-REQ4 is addressed as the bounding box centers cover the camera's field of view, as shown in the data validation report. DAT-COM-REQ5 is satisfied through scripts that explicitly generate data that covers longitudinal distances between 10 meters and 100 meters. DAT-COM-REQ6 is met since the scripts ensure data collection from the point in time that pedestrians enter the camera's field of vision (a hand becomes available) until the pedestrian leaves (only a foot remains). DAT-COM-REQ7 is implicitly satisfied as the ideal camera in ESI Pro-SiVIC does not fail, i.e., there will be no dirt on the lens or cracks in the optics.
+- Complete: DAT-COM-REQ1 is satisfied as the ODD is restricted to excellent driving conditions. The data set complies with DAT-COM-REQ2 since we explicitly cover the eight pedestrian types available in the ESI Pro-SiVIC object catalog. DAT-COM-REQ3 is addressed through scripts that generate pedestrians moving at 1 to 4 m/s, and the data validation report shows a variety of bounding box aspect ratios that indicate walking and running. Note that the data set contains no stationary pedestrians; these are instead covered by the operational scenarios for SYS-ML-REQ1 in the [System Test Specification](https://github.com/RI-SE/smirk/blob/main/docs/System%20Test%20Specification.md#41-operational-scenarios-ee) (e.g., TC-3). DAT-COM-REQ4 is addressed as the bounding box centers cover the camera's field of view, as shown in the data validation report. DAT-COM-REQ5 is satisfied through scripts that explicitly generate data that covers longitudinal distances between 10 meters and 100 meters. DAT-COM-REQ6 is met since the scripts ensure data collection from the point in time that pedestrians enter the camera's field of vision (a hand becomes available) until the pedestrian leaves (only a foot remains). DAT-COM-REQ7 is implicitly satisfied as the ideal camera in ESI Pro-SiVIC does not fail, i.e., there will be no dirt on the lens or cracks in the optics.
 - Balanced: DAT-BAL-REQ1 and DAT-BAL-REQ2 are validated automatically using Great Expectations. Note that we designed the SMIRK data generation process to result in a data set corresponding to deadly accidents in Sweden, but, motivated by AI fairness, we increased the fraction of female pedestrians to mitigate a potential gender bias.
 - Accurate: DAT-ACC-REQ1 and DAT-ACC-REQ3 are implicitly met as ESI Pro-SiVIC generates the ground truth on pixel-level. DAT-ACC-REQ2 is also implicitly satisfied as we extract bounding boxes using a script that identifies the smallest possible rectangle around the pedestrian.
 
