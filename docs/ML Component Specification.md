@@ -1,4 +1,4 @@
-# Machine Learning Component Specification v1.02
+# Machine Learning Component Specification v1.03
 
 Revision History
 <table>
@@ -49,6 +49,12 @@ Revision History
 <td>2026-12-19</td>
 <td>Updated according to Issue <a href="https://github.com/RI-SE/smirk/issues/31">#31</a>.</td>
 <td>1.02</td>
+</tr>
+<tr>
+<td>Markus Borg</td>
+<td>2026-12-19</td>
+<td>Corrected GSN identifiers according to Issue <a href="https://github.com/RI-SE/smirk/issues/31">#31</a>.</td>
+<td>1.03</td>
 </tr>
 </table>
 
@@ -162,7 +168,7 @@ The figure below shows the ML model learning argument pattern using GSN. The pat
 
 *Figure 3: SMIRK ML Model Learning Argument Pattern.*
 
-The top claim (G4.1) in this argument pattern is that the development of the learned model [V] is sufficient. The strategy is to argue over the internal testing of the model and that the ML development was appropriate (S4.1) in context of creating a valid model that meets practical constraints such as real-time performance and cost (C4.2). Sub-claim (G4.2) is that the ML model satisfies the ML safety requirements when using the internal test data [O]. We justify that the internal test results indicate that the ML model satisfies the ML safety requirements (J3.1) by presenting evidence from the internal test results [X].
+The top claim (G4.1) in this argument pattern is that the development of the learned model [V] is sufficient. The strategy is to argue over the internal testing of the model and that the ML development was appropriate (S4.1) in context of creating a valid model that meets practical constraints such as real-time performance and cost (C4.2). Sub-claim (G4.2) is that the ML model satisfies the ML safety requirements when using the internal test data [O]. We justify that the internal test results indicate that the ML model satisfies the ML safety requirements (J4.1) by presenting evidence from the internal test results [X].
 
 Sub-claim G4.3 addresses the approach that was used when developing the model. The claim is supported by two sub-claims regarding the type of model selected and the model parameters selected, respectively. First, G4.4 claims that the type of model is appropriate for the specified ML safety requirements and the other model constraints. ML development is highly iterative, thus rationales for development decisions must be recorded. Second, G4.5 claims that the parameters of the ML model are appropriately selected to tune performance toward the object detection task in the specified ODD. Rationales for all relevant decisions in G4.4 and G4.5 are recorded in the model development log [U].
 

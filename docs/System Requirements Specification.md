@@ -1,4 +1,4 @@
-# System Requirements Specification v1.01
+# System Requirements Specification v1.02
 
 Revision History
 <table>
@@ -104,6 +104,12 @@ Revision History
 <td>2026-12-19</td>
 <td>Updated according to Issue <a href="https://github.com/RI-SE/smirk/issues/31">#31</a>.</td>
 <td>1.01</td>
+</tr>
+<tr>
+<td>Markus Borg</td>
+<td>2026-12-19</td>
+<td>Corrected GSN identifiers according to Issue <a href="https://github.com/RI-SE/smirk/issues/31">#31</a>.</td>
+<td>1.02</td>
 </tr>
 </table>
 
