@@ -140,7 +140,7 @@ First, we manually prepared two SMIRK datasets to match the input format of YOLO
 - Box coordinates are stored in normalized xywh format (from 0 - 1).
 - Class numbers are zero-indexed, i.e., they start from 0.
 
-Second, we trained the YOLOv5s model from scratch, i.e., without pretrained weights, using the development data (as specified in dataset.yaml). The model was trained for 10 epochs with a batch size of 8. The [Internal Test Results [X]](https://github.com/RI-SE/smirk/blob/main/docs/protocols/Internal%20Test%20Results%20[X]%202022-06-16.pdf) provides evidence that the ML model satisfies the requirements on the internal test data. 
+Second, we trained the YOLOv5s model from scratch, using the development data (as specified in dataset.yaml). The model was trained for 10 epochs with a batch size of 8. The [Internal Test Results [X]](https://github.com/RI-SE/smirk/blob/main/docs/protocols/Internal%20Test%20Results%20[X]%202022-06-16.pdf) provides evidence that the ML model satisfies the requirements on the internal test data. 
 
 The [final pedestrian detection model](https://github.com/RI-SE/smirk/releases/download/v0.99/pedestrian-detection-model.pt), i.e., the ML model [V], has a size of about 14 MB.
 
