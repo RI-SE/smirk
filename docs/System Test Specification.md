@@ -1,4 +1,4 @@
-# System Test Specification v1.01
+# System Test Specification v1.02
 
 Revision History
 <table>
@@ -61,6 +61,12 @@ Revision History
 <td>2026-12-18</td>
 <td>Corrected identifiers and references reported by Niklas Bauer (TU Munich) using TRACE according to Issue <a href="https://github.com/RI-SE/smirk/issues/30">#30</a>.</td>
 <td>1.01</td>
+</tr>
+<tr>
+<td>Markus Borg</td>
+<td>2026-12-19</td>
+<td>Updated according to Issue <a href="https://github.com/RI-SE/smirk/issues/31">#31</a>.</td>
+<td>1.02</td>
 </tr>
 </table>
 
@@ -153,7 +159,7 @@ We rely on the established IOU metric to evaluate the accuracy of the Yolov5 mod
 Results from running independent ML model testing are reported in the [ML Verification Results [Z]](https://github.com/RI-SE/smirk/blob/main/docs/protocols/ML%20Verification%20Results%20[Z]%202022-06-16.pdf).
 
 # 4 System Testing
-System-level testing of SMIRK involves integrating the ML model into the pedestrian recognition component and the complete PAEB ADAS. We do this by defining a set of Operational Scenarios [EE] for which we assess the satisfaction of the [ML Safety Requirements](</docs/System Requirements Specification.md#ml_safety_reqts>). The results from the system-level testing, i.e., the Integration Testing Results [FF], are documented in the [Protocols folder]().
+System-level testing of SMIRK involves integrating the ML model into the pedestrian recognition component and the complete PAEB ADAS. We do this by defining a set of Operational Scenarios [EE] for which we assess the satisfaction of the [ML Safety Requirements](</docs/System Requirements Specification.md#ml_safety_reqts>). The results from the system-level testing, i.e., the Integration Testing Results [FF], are documented in the [Protocols folder](https://github.com/RI-SE/smirk/tree/main/docs/protocols).
 
 ## 4.1 Operational scenarios [EE] ##
 ISO/IEC/IEEE 29148:2018 defines an operational scenario as "a description of an imagined sequence of events that includes the interaction of the product or service with its environment and users, as well as interaction among its product or service components." Consequently, the set of operational scenarios used for testing SMIRK on the system level must represent the diversity of real scenarios that may be encountered when SMIRK is in operation. Furthermore, for testing purposes, it is vital that the set of defined scenarios are meaningful with respect to verification of SMIRK's safety requirements.

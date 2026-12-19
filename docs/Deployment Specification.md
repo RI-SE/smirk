@@ -1,4 +1,4 @@
-# Deployment Specification v1.0
+# Deployment Specification v1.01
 
 Revision History
 <table>
@@ -38,6 +38,12 @@ Revision History
 <td>2022-12-19</th>
 <td>Production Release - Peer-reviewed by Software Quality Journal according to Issue <a href="https://github.com/RI-SE/smirk/issues/27">#27</a>.</th>
 <td>1.0</th>
+</tr>
+<tr>
+<td>Markus Borg</td>
+<td>2026-12-19</td>
+<td>Updated according to Issue <a href="https://github.com/RI-SE/smirk/issues/31">#31</a>.</td>
+<td>1.01</td>
 </tr>
 </table>
 
@@ -115,12 +121,12 @@ The top claim (G6.1) is that the ML safety requirements SYS-ML-REQ1 and SYS-ML-R
 Second, sub-claim G6.3 argues that SYS-ML-REQ1 and SYS-ML-REQ2 continue to be satisfied during the operation of SMIRK. The supporting argumentation strategy (S6.3) relates to the design of SMIRK and is again two-fold. First, sub-claim G6.6 argues that the operational achievement of the deployed component satisfies the ML safety requirements. Second, sub-claim G6.5 argues that the design of SMIRK into which the ML component is integrated ensures that SYS-ML-REQ1 and SYS-ML-REQ2 are satisfied throughout operation. The argumentation strategy (S6.4) is based on demonstrating that the design is robust by taking into account identified erroneous behavior in the context (C5.1) of the Erroneous Behavior Log [DD]. More specifically, the argumentation entails that predicted erroneous behavior will not result in the violation of the ML safety requirements. This is supported by two sub-claims, i.e., that the system design provides sufficient monitoring of erroneous inputs and outputs (G6.7) and that the system design provides acceptable response to erroneous inputs and outputs (G6.8). Both G6.7 and G6.8 are addressed by the safety cage architecture that monitors input through out-of-distribution detection and rejects anomalies accordingly. The acceptable system response is to avoid emergency braking and instead let the human driver control ego car. 
 
 # 6 ML Deployment Argument [HH]
-SMIRK instantiates the ML Deployment Argument through a subset of the artifacts listed in the [Safety Assurance Table](https://github.com/RI-SE/smirk/tree/main/docs#safety-assurance). This instantiation activity uses as input the [ML Deployment Argument Pattern [GG]](</docs/System%20Test%20Specification.md#4-ml-deployment-argument-pattern-gg>), as well as the following artefacts from preceding AMLAS activities:
+SMIRK instantiates the ML Deployment Argument through a subset of the artifacts listed in the [Safety Assurance Table](https://github.com/RI-SE/smirk/tree/main/docs#safety-assurance). This instantiation activity uses as input the [ML Deployment Argument Pattern [GG]](</docs/Deployment%20Specification.md#5-ml-deployment-argument-pattern-gg>), as well as the following artefacts from preceding AMLAS activities:
 
 - [System Safety Requirements](</docs/System Requirements Specification.md#31-system-safety-requirements-a->) [A]
 - [Environment Description](</docs/System Requirements Specification.md#4-operational-design-domain-b->) [B]
 - [System Description](</docs/System Requirements Specification.md#2-system-description-c->) [C]
 - [ML Model](https://github.com/RI-SE/smirk/releases/download/v1.0/pedestrian-detection-model.pt) [V]
 - [Erroneous Behaviour Log](</docs/Deployment Specification.md#4-erroneous-behaviour-log-dd>) [DD]
-- [Operational Scenarios](</docs/System Requirements Specification.md#41-operational-scenarios-ee>) [EE]
+- [Operational Scenarios](</docs/System%20Test%20Specification.md#41-operational-scenarios-ee>) [EE]
 - [Integration Testing Results](https://github.com/RI-SE/smirk/blob/main/docs/protocols/Integration%20Testing%20Results%20[FF]%202022-06-16.pdf) [FF]
