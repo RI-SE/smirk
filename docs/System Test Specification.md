@@ -1,4 +1,4 @@
-# System Test Specification v1.0
+# System Test Specification v1.01
 
 Revision History
 <table>
@@ -55,6 +55,12 @@ Revision History
 <td>2022-12-19</th>
 <td>Production Release - Peer-reviewed by Software Quality Journal according to Issue <a href="https://github.com/RI-SE/smirk/issues/27">#27</a>.</th>
 <td>1.0</th>
+</tr>
+<tr>
+<td>Markus Borg</td>
+<td>2026-12-18</td>
+<td>Corrected identifiers and references reported by Niklas Bauer (TU Munich) using TRACE according to Issue <a href="https://github.com/RI-SE/smirk/issues/30">#30</a>.</td>
+<td>1.01</td>
 </tr>
 </table>
 
@@ -137,7 +143,7 @@ Consequently, we measure the performance for the following sets of data. Identif
 1. Pedestrians far from the ego car (50 m <= longitudinal distance <= 80 m)
 1. Running pedestrians (speed >= 3 m/s) (SYS-ROB-REQ2)
 1. Walking pedestrians (speed > 0 m/s but < 3 m/s) (SYS-ROB-REQ2)
-1. Occluded pedestrians (entering or leaving the field of view) (DAT-COM-REQ4)
+1. Occluded pedestrians (entering or leaving the field of view) (DAT-COM-REQ6)
 1. Male pedestrians (DAT-COM-REQ2)
 1. Female pedestrians (DAT-COM-REQ2)
 1. Children (DAT-COM-REQ2)
@@ -203,7 +209,7 @@ The set of metrics includes:
 | TC-RAND-[26-38] | Random Testing       | TC-OS-[26-38]+jitter | Object crosses the street and ego car is on collision course | SMIRK does not commence PAEB |
 | TC-REQ-1    | RBT (SYS-ML-REQ1) | VMC | The radar tracking component returns a pedestrian with TTC < 4s | The pedestrian recognition component identifies the pedestrian |
 | TC-REQ-2    | RBT (SYS-ML-REQ2) | VMC | The radar tracking component returns a basic shape with TTC < 4s | The pedestrian recognition component does not identify a pedestrian |
-| TC-REQ-3    | RBT (SYS-PER-REQ1) | VMC | The radar tracking component returns a pedestrian with TTC < 4s within 80 m | The inference speed is at least 10 FPS |
+| TC-REQ-3    | RBT (SYS-PER-REQ6) | VMC | The radar tracking component returns a pedestrian with TTC < 4s within 80 m | The inference speed is at least 10 FPS |
 
 Comments regarding individual test cases:
 - TC-OS-[1-38]: Each TC represents an operational scenario in which SMIRK either shall or shall not commence PAEB depending on the type of the object.

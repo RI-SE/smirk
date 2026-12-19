@@ -46,6 +46,15 @@ When referring to the development of SMIRK and its corresponding safety case, pl
 }
 ```
 
+## Known Discrepancies
+The repository documents take precedence over the publications. The following discrepancies were reported by Niklas Bauer (TU Munich), who identified them while reconstructing the SMIRK safety case in his assurance case tool TRACE ([Issue #30](https://github.com/RI-SE/smirk/issues/30)).
+
+- SYS-PER-REQ4 applies to 97% of sequences. The Software Quality Journal article (Sect. 6.3.1) states 99%, the value before [Issue #14](https://github.com/RI-SE/smirk/issues/14).
+- The test slice for occluded pedestrians traces to DAT-COM-REQ6. The article, the Internal Test Results [X], and the ML Verification Results [Z] state DAT-COM-REQ4.
+- Pedestrian size and appearance trace to SYS-ROB-REQ3 and SYS-ROB-REQ4, respectively. The article (Sect. 11.2.1) and the Internal Test Results [X] state SYS-ROB-REQ2.
+
+The test protocols in `docs/protocols` are dated records of the 2022 test campaign and are left unchanged.
+
 ## Disclaimer
 SMIRK is developed for use in simulated environments. Under no circumstances shall SMIRK be used in real vehicles operating in the physical world. You assume all responsibility and risk for the use of the SMIRK or any resources available on or through this GitHub repository. RISE Research Institutes of Sweden does not assume any liability for the materials, information and opinions provided on, or available through, this web page. No advice or information given by RISE Research Institutes of Sweden or its employees shall create any warranty. Reliance on such advice, information or the content of this web page is solely at your own risk, including without limitation any safety guidelines, resources or precautions related to the installation, operation, maintenance or evolution of SMIRK or any other information related to safety that may be available on or through this web page. RISE Research Institutes of Sweden disclaims any liability for injury, death or damages resulting from the use thereof. 
 
